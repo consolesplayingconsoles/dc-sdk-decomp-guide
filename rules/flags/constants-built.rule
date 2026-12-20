@@ -1,0 +1,38 @@
+# A 16-bit constant built in a register (`mov #hi,Rn`, `shll8 Rn`) instead of read from the pool.
+# The `mov` is never in a delay slot: there it is an argument of the call before it (`x % 16` through the divide
+# routine), and the shift after the call is the source's own.
+# The option is a set of bits and this is 0x1000: a build may name it with others, as `-extra=a=1800` (with 0x800).
+#
+# game      Sonic Adventure (Europe)
+# decomp    reshaped/sonic-adventure
+# seen in   its game code (config/us/compilers.mk, GAME)
+# compiler  SHC 5.1 R03
+# checked   in 1ST_READ.BIN, by each file's own functions: 115 of 202 files built with a=1800, 0 of 437 other 5.1 R03
+#           files, 0 of 7 5.0 files. Run by the engine: 102 files named, all right
+#
+# game      Shenmue I (US v1.003 disc; the decomp's S1_EU executable)
+# decomp    LemonHaze420/shenmue
+# seen in   nowhere: no file of its record uses -extra
+# compiler  SHC 5.0 R28 and R31 by its record
+# checked   0 of 550 files in their own functions. Run by the engine: no recorded file named
+#
+# game      Power Stone (US) and Power Stone 2 (US)
+# decomp    FrescoFlacko/power-stone, FrescoFlacko/power-stone-2
+# seen in   no C file: no file of either build has the bit. Three stretches of hand-written drawing routines
+#           that build a float or a mask the same way
+# compiler  SHC 5.0 R32 and 5.1 R08 and others
+# checked   13 of 843 Power Stone files showed the two words with the `mov` in a delay slot, a divisor passed to
+#           the divide routine; with the place, the rule names no C file in either game
+#
+# game      San Francisco Rush 2049 (US v1.001)
+# decomp    cabi24/SFRush2049-Dreamcast-decomp
+# seen in   nowhere: its matched units use no -extra
+# compiler  SHC 5.1 R11
+# checked   0 of 90 units with a matched function
+#
+find     en?? 4n18      not in a delay slot
+needs    family/shc
+over     file
+when     find >= 1
+says     -extra=a=1000
+from     Sonic Adventure (reshaped)

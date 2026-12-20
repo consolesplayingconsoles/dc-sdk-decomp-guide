@@ -1,0 +1,58 @@
+# Code built by Metrowerks CodeWarrior: it calls a function by loading its address into r0 and jumping there at once
+# (`mov.l @(disp,pc),r0`, `jsr @r0`). Hitachi SHC's code calls through another register.
+# It names the family and no release.
+# Hand-written assembly calls the same way, in `.src` files and in functions a decomp carries as C, so the call alone
+# is not counted. What is counted is the call with what CodeWarrior puts around it: an argument loaded from the pool
+# into r4 or r5 right before it, r14 copied to r4 right after it, or the function's start (`sts.l pr,@-r15`,
+# `mov r4,r14`) right before it. In the eight games below no function built by anything else shows one of the four.
+#
+# game      Jet Set Radio (Europe)
+# decomp    reshaped/jet-set-radio
+# seen in   the files its build compiles with CodeWarrior (`src/`), against those it compiles with SHC (`sdk/`)
+# compiler  CodeWarrior (the Katana R9 plugin and the R11b tools), against SHC 5.1 R13 and R11
+# checked   3139 of the 4743 CodeWarrior functions call through r0, and no SHC function. With the code between
+#           its stretches the rule names 1563 of them
+#
+# game      Sonic Adventure (Europe) and Sonic Adventure 2 (Europe)
+# decomp    reshaped/sonic-adventure, reshaped/sonic-adventure-2
+# seen in   nowhere in Sonic Adventure. The call through r0 alone is in three stretches of each game, all
+#           assembly (`.src`): their builds use no CodeWarrior
+# compiler  SHC alone
+# checked   the rule names nothing in Sonic Adventure; Sonic Adventure 2 was not run with the four finds
+#
+# game      Sonic Adventure (Japan)
+# decomp    reshaped/sonic-adventure
+# seen in   nowhere. The function's start followed by a load into r0 with no call (`vmsio_isready`, a table's
+#           address) is why the fourth find ends in the `jsr`
+# compiler  SHC 5.0 R10, R32 and R26
+# checked   the rule names nothing there
+#
+# game      Shenmue I (US v1.003 disc; the decomp's S1_EU executable)
+# decomp    LemonHaze420/shenmue
+# seen in   nowhere. The call through r0 alone is in six functions of four C files (model drawing, occluders,
+#           contacts) that also show `fschg`, `ftrv` or `pref` and save registers low to high: assembly carried as C
+# compiler  SHC 5.0 R28 and R31 by its record
+# checked   the rule names nothing there
+#
+# game      Power Stone (US), Power Stone 2 (US), SoulCalibur (US), San Francisco Rush 2049 (US)
+# decomp    FrescoFlacko/power-stone, FrescoFlacko/power-stone-2, FrescoFlacko/soulcalibur,
+#           cabi24/SFRush2049-Dreamcast-decomp
+# seen in   nowhere
+# compiler  SHC alone
+# checked   the rule names nothing there
+#
+# game      Tokyo Bus Guide (Japan)
+# decomp    lhsazevedo/tbg-decomp
+# seen in   nowhere
+# compiler  SHC alone
+# checked   the rule names nothing there
+#
+find     d4?? d0?? 400b
+find     d5?? d0?? 400b
+find     d0?? 400b 64e3
+find     4f22 6e43 d0?? 400b
+over     file
+when     find >= 1
+bridge   0x4000
+says     codewarrior
+from     Jet Set Radio (reshaped): its build says which compiler built each file

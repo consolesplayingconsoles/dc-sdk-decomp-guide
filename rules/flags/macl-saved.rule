@@ -1,0 +1,47 @@
+# A function saves MACL or MACH on the stack (`sts.l macl,@-r15`, `sts.l mach,@-r15`): the file is built with
+# -macsave=1, by name or because the build gives no -macsave=0. A file that shows no such save says nothing.
+#
+# game      Power Stone (US)
+# decomp    FrescoFlacko/power-stone
+# seen in   game code and libraries
+# compiler  SHC 5.0 R32 and others
+# checked   per C file: 270 of 298 files with the option have it, 0 of 545 without
+#
+# game      Power Stone 2 (US)
+# decomp    FrescoFlacko/power-stone-2
+# seen in   a few files
+# compiler  SHC 5.1 R08 and others
+# checked   per C file: 10 of 10 with, 0 of 1569 without
+#
+# game      SoulCalibur (US)
+# decomp    FrescoFlacko/soulcalibur
+# seen in   three files
+# compiler  SHC 5.1
+# checked   per C file: 3 of 3 with, 0 of 924 without
+#
+# game      Sonic Adventure (Europe)
+# decomp    reshaped/sonic-adventure
+# seen in   files of its build with no -macsave option
+# compiler  SHC 5.1 R03
+# checked   3 of 427 files without -macsave=0, 0 of 219 with it
+#
+# game      Shenmue I (US v1.003 disc; the decomp's S1_EU executable)
+# decomp    LemonHaze420/shenmue
+# seen in   files of its record with no -macsave option
+# compiler  SHC 5.0 R28 by its record
+# checked   9 of 432 files without -macsave=0, 1 of 118 with it (src/s1/task/effe_terrain_dc.c). The record was not
+#           checked against a build
+#
+# game      San Francisco Rush 2049 (US v1.001)
+# decomp    cabi24/SFRush2049-Dreamcast-decomp
+# seen in   nowhere: its matched units are built with -macsave=0
+# compiler  SHC 5.1 R11
+# checked   0 of 90 units with a matched function
+#
+find     4f12
+find     4f02
+needs    family/shc
+over     file
+when     find >= 1
+says     -macsave=1
+from     Power Stone, Power Stone 2 and SoulCalibur (FrescoFlacko): each C file says its release and options

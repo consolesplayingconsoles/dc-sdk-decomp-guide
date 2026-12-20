@@ -1,0 +1,23 @@
+# 2.0 made as 1.0 + 1.0 (`fldi1 FRn`, `fadd FRn,FRn`) and -1.0 as -(1.0) (`fldi1 FRn`, `fneg FRn`),
+# and never read from the pool.
+#
+# game      Crazy Taxi and Crazy Taxi 2 (US)
+# decomp    SirGiggles2/crazy-taxi-matching
+# seen in   its scan of the retail code for the two constants
+# compiler  SHC 5.1 makes them; 5.0 R31 and R32 read them from the pool
+# checked   not counted here: the tell is the decomp's
+#
+# game      Jet Set Radio (Europe)
+# decomp    reshaped/jet-set-radio
+# seen in   its library files
+# compiler  SHC 5.1 R13 and R11
+# checked   per file: every file named is built with 5.1 R13 or R11
+#
+find     fn9d fnn0
+find     fn9d fn4d
+against  probe pool-float 40000000 bf800000
+needs    family/shc
+over     file
+when     find >= 1 and against <= 0
+says     shc/5.1r01 shc/5.1r03 shc/5.1r04 shc/5.1r08 shc/5.1r11 shc/5.1r13
+from     Crazy Taxi and Crazy Taxi 2 (SirGiggles2)

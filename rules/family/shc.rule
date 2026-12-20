@@ -1,0 +1,17 @@
+# Code built by Hitachi SHC, as against Metrowerks CodeWarrior: SHC reads 16-bit constants from the pool
+# (`mov.w @(disp,pc),Rn`) and calls a near function with `bsr`; CodeWarrior's code shows neither.
+# It names the family and no release.
+#
+# game      Jet Set Radio (Europe)
+# decomp    reshaped/jet-set-radio
+# seen in   the files its build compiles with SHC (`sdk/`), against those it compiles with CodeWarrior (`src/`)
+# compiler  SHC 5.1 R13 and R11, against CodeWarrior (the Katana R9 plugin and the R11b tools)
+# checked   per file: no CodeWarrior code named, 87.5% of the SHC code named
+#
+find     9???
+find     b???
+over     file
+when     find >= 1
+bridge   0x4000
+says     shc
+from     Jet Set Radio (reshaped): its build says which compiler built each file

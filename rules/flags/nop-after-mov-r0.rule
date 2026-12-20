@@ -1,0 +1,29 @@
+# A nop after every `mov Rm,R0` that is not in a delay slot: the compiler's workaround for an SH-4 fault.
+# The option is on for whole source files, so code built with it shows the nop every time.
+# The option is a set of bits and this is 0x400: a build may name it with others, as `-extra=a=c00` (with 0x800).
+#
+# game      Crazy Taxi (US)
+# decomp    SirGiggles2/crazy-taxi-matching, after consolesplayingconsoles/crazy-taxi-decomp
+# seen in   the game code
+# compiler  SHC 5.1
+# checked   663 of 664 such moves are followed by the nop in the game code, 0 of 547 in the libraries and runtime
+#
+# game      Sonic Adventure (Japan)
+# decomp    reshaped/sonic-adventure
+# seen in   its library files
+# compiler  SHC 5.0 R10
+# checked   per file of 1ST_READ.BIN: named 43 of 86 files with the option, 0 of 539 without
+#
+# game      Jet Set Radio (Europe)
+# decomp    reshaped/jet-set-radio
+# seen in   nowhere: no file of its build uses the option
+# compiler  SHC 5.1 R13 and R11
+# checked   the rule names nothing there
+#
+find     60?3 0009      not in a delay slot
+against  60?3 !0009     not in a delay slot
+needs    family/shc
+over     file
+when     find >= 3 and against <= 1
+says     -extra=a=400
+from     Sonic Adventure (reshaped), Crazy Taxi (consolesplayingconsoles), Crazy Taxi and Crazy Taxi 2 (SirGiggles2)

@@ -1,0 +1,25 @@
+# Pools on 32 bytes: the compiler aligns to 32 before and after each pool, so a function that follows a pool
+# starts on a multiple of 32.
+# The option is a set of bits and this is 0x800: a build may name it with others, as `-extra=a=c00` (with 0x400)
+# or `-extra=a=1800`.
+#
+# game      Jet Set Radio (Europe)
+# decomp    reshaped/jet-set-radio
+# seen in   the Kamui library files (`*_kamui_lib.c`)
+# compiler  SHC 5.1 R13. The option works from 5.0 R26 on; R10 takes it and does nothing with it
+# checked   96% of the functions after a pool start on 32 in those files, 14% in the other SHC files.
+#           Per file: no other code named, 54% of the code built with the option named
+#
+# game      Sonic Adventure (Japan)
+# decomp    reshaped/sonic-adventure
+# seen in   its game code
+# compiler  SHC 5.0 R32
+# checked   per file of 1ST_READ.BIN: named 107 of 221 files with the option, 0 of 404 without
+#
+find     probe after-gap-on 32
+against  probe after-gap-off 32
+needs    family/shc
+over     file
+when     find >= 3 and against <= 1
+says     -extra=a=800
+from     Sonic Adventure and Jet Set Radio (reshaped)

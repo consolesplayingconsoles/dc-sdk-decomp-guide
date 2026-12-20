@@ -1,0 +1,29 @@
+# 2.0 and -1.0 read from the pool (`mova`, `fmov.s @r0,FRn`), and never made from 1.0.
+#
+# game      Crazy Taxi and Crazy Taxi 2 (US)
+# decomp    SirGiggles2/crazy-taxi-matching
+# seen in   its scan of the retail code for the two constants
+# compiler  SHC 5.0 R31 and R32 read them from the pool; 5.1 makes them
+# checked   not counted here: the tell is the decomp's
+#
+# game      Sonic Adventure (Japan)
+# decomp    reshaped/sonic-adventure
+# seen in   its game code (5.0 R32) and thirteen of its library files (5.0 R10): R10 reads them from the pool too
+# compiler  SHC 5.0 R10, R32 and R26
+# checked   per file of 1ST_READ.BIN: 99 files named, 86 built with R32 and 13 with R10
+#
+# game      Jet Set Radio (Europe)
+# decomp    reshaped/jet-set-radio
+# seen in   nowhere in SHC code: no file of its build uses 5.0 R31 or R32. Its CodeWarrior code reads the
+#           constants from the pool too, which is why this rule needs family/shc
+# compiler  SHC 5.1 R13 and R11, CodeWarrior
+# checked   the rule names nothing there
+#
+find     probe pool-float 40000000 bf800000
+against  fn9d fnn0
+against  fn9d fn4d
+needs    family/shc
+over     file
+when     find >= 1 and against <= 0
+says     shc/5.0r10 shc/5.0r31 shc/5.0r32
+from     Crazy Taxi and Crazy Taxi 2 (SirGiggles2)
